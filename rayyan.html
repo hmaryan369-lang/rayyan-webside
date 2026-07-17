@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAYYAN — Refine Your Lifestyle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+                        'sans': ['"DM Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+                        'display': ['"Playfair Display"', 'Georgia', 'serif'],
+                        'body': ['"DM Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'warm-50': '#faf8f5','warm-100': '#f5f0e8','warm-200': '#ebe3d5','warm-300': '#dcd0bc',
+                        'warm-400': '#c4b49a','warm-500': '#a89478','warm-600': '#8c7a60','warm-700': '#6b5c48',
+                        'warm-800': '#4a3f32','warm-900': '#2d251c','ink-900': '#0f0e0d','ink-800': '#1a1816',
+                        'ink-700': '#2a2622','ink-600': '#3d3832','ink-500': '#5a5248','ink-400': '#7a6f63',
+                        'cream': '#fcfbf8','parchment': '#f8f5f0','copper': '#b87333','copper-light': '#d4a574','copper-dark': '#8a5a2b',
+                    },
+                    letterSpacing: { 'ultrawide': '0.25em' }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans','Inter',system-ui,sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; background-color: #faf8f5; color: #1a1816; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f5f0e8; }
+        ::-webkit-scrollbar-thumb { background: #c4b49a; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a89478; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .hero-bg { background-image: url('https://images.unsplash.com/photo-1558171813-4c088753af8f?q=80&w=2000&auto=format&fit=crop'); background-size: cover; background-position: center 30%; background-attachment: fixed; }
+        @media (max-width: 768px) { .hero-bg { background-attachment: scroll; } }
+        .link-slide { position: relative; display: inline-block; }
+        .link-slide::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px; background-color: currentColor; transition: width 0.35s cubic-bezier(0.4,0,0.2,1); }
+        .link-slide:hover::after { width: 100%; }
+        .nav-item { transition: all 0.3s cubic-bezier(0.4,0,0.2,1); }
+        .nav-item:hover { transform: translateY(-1px); }
+        .img-reveal { overflow: hidden; }
+        .img-reveal img { transition: transform 0.7s cubic-bezier(0.4,0,0.2,1), filter 0.5s ease; }
+        .img-reveal:hover img { transform: scale(1.06); filter: brightness(1.05); }
+        .card-lift { transition: transform 0.5s cubic-bezier(0.4,0,0.2,1), box-shadow 0.5s ease; }
+        .card-lift:hover { transform: translateY(-8px); box-shadow: 0 24px 48px -12px rgba(15,14,13,0.12); }
+        .btn-magnetic { transition: all 0.3s cubic-bezier(0.4,0,0.2,1); position: relative; overflow: hidden; }
+        .btn-magnetic::before { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0.1); transform: translateX(-100%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); }
+        .btn-magnetic:hover::before { transform: translateX(0); }
+        .btn-magnetic:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -6px rgba(15,14,13,0.2); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-in { animation: fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards; }
+        .animate-in-1 { animation-delay: 0.1s; opacity: 0; }
+        .animate-in-2 { animation-delay: 0.2s; opacity: 0; }
+        .animate-in-3 { animation-delay: 0.3s; opacity: 0; }
+        .animate-in-4 { animation-delay: 0.4s; opacity: 0; }
+        .stagger-children > * { opacity: 0; transform: translateY(24px); transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+        .stagger-children.visible > *:nth-child(1) { transition-delay: 0.05s; }
+        .stagger-children.visible > *:nth-child(2) { transition-delay: 0.1s; }
+        .stagger-children.visible > *:nth-child(3) { transition-delay: 0.15s; }
+        .stagger-children.visible > *:nth-child(4) { transition-delay: 0.2s; }
+        .stagger-children.visible > *:nth-child(5) { transition-delay: 0.25s; }
+        .stagger-children.visible > *:nth-child(6) { transition-delay: 0.3s; }
+        .stagger-children.visible > *:nth-child(7) { transition-delay: 0.35s; }
+        .stagger-children.visible > *:nth-child(8) { transition-delay: 0.4s; }
+        .stagger-children.visible > * { opacity: 1; transform: translateY(0); }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .marquee-track { animation: marquee 25s linear infinite; }
+        .grain::after { content: ''; position: absolute; inset: 0; opacity: 0.03; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); background-repeat: repeat; background-size: 128px; }
+        .search-expand { width: 0; opacity: 0; transition: all 0.4s cubic-bezier(0.4,0,0.2,1); }
+        .search-expand.active { width: 220px; opacity: 1; }
+        .mobile-menu { transform: translateX(100%); transition: transform 0.5s cubic-bezier(0.16,1,0.3,1); }
+        .mobile-menu.open { transform: translateX(0); }
+        .quick-view-overlay { opacity: 0; transition: opacity 0.3s ease; }
+        .product-card:hover .quick-view-overlay { opacity: 1; }
+        .category-card .category-title { transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); }
+        .category-card:hover .category-title { transform: translateY(-4px); }
+        .deco-line { width: 40px; height: 1px; background: currentColor; opacity: 0.4; }
+        .newsletter-input:focus { outline: none; box-shadow: 0 0 0 2px rgba(184,115,51,0.2); }
+    </style>
+</head>
+<body class="bg-warm-50 text-ink-800 overflow-x-hidden">
+
+    <div class="bg-ink-900 text-warm-300 text-[11px] tracking-ultrawide uppercase font-body font-medium">
+        <div class="max-w-[1400px] mx-auto px-5 lg:px-10 h-10 flex items-center justify-between">
+            <div class="flex items-center gap-6">
+                <button id="langToggle" class="flex items-center gap-1.5 hover:text-white transition-colors duration-300 group">
+                    <span class="w-4 h-3 rounded-sm overflow-hidden shadow-sm"><img src="https://flagcdn.com/w20/bd.png" alt="Bangladesh" class="w-full h-full object-cover"></span>
+                    <span class="hidden sm:inline">English</span>
+                    <svg class="w-3 h-3 opacity-50 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <a href="mailto:support@rayyan.store" class="hidden md:inline hover:text-white transition-colors duration-300 link-slide">support@rayyan.store</a>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="#" class="hover:text-white transition-colors duration-300 link-slide hidden sm:inline">Store Locations</a>
+                <a href="#" class="hover:text-white transition-colors duration-300 link-slide hidden sm:inline">Apps</a>
+                <a href="#" class="hover:text-white transition-colors duration-300 link-slide">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <nav id="mainNav" class="bg-cream/90 backdrop-blur-xl border-b border-warm-200/60 sticky top-0 z-50 transition-all duration-500">
+        <div class="max-w-[1400px] mx-auto px-5 lg:px-10 h-[72px] flex items-center justify-between">
+            <div class="flex items-center gap-1">
+                <button id="mobileMenuBtn" class="lg:hidden p-2 -ml-2 hover:bg-warm-100 rounded-lg transition-colors duration-200" aria-label="Menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <div class="hidden lg:flex items-center gap-0.5">
+                    <a href="#" class="nav-item px-3 py-2 text-[13px] font-body font-medium tracking-wide text-ink-600 hover:text-ink-900 transition-colors">End of Season Sale</a>
+                    <a href="#" class="nav-item px-3 py-2 text-[13px] font-body font-medium tracking-wide text-ink-600 hover:text-ink-900 transition-colors">Men</a>
+                    <a href="#" class="nav-item px-3 py-2 text-[13px] font-body font-medium tracking-wide text-ink-600 hover:text-ink-900 transition-colors">Women</a>
+                    <a href="#" class="nav-item px-3 py-2 text-[13px] font-body font-medium tracking-wide text-ink-600 hover:text-ink-900 transition-colors">Kids</a>
+                    <a href="#" class="nav-item px-3 py-2 text-[13px] font-body font-medium tracking-wide text-ink-600 hover:text-ink-900 transition-colors">Footwear</a>
+                    <a href="#" class="nav-item px-3 py-2 text-[13px] font-body font-medium tracking-wide text-ink-600 hover:text-ink-900 transition-colors">Fragrance</a>
+                    <a href="#" class="nav-item px-3 py-2 text-[13px] font-body font-medium tracking-wide text-ink-600 hover:text-ink-900 transition-colors">Accessories</a>
+                    <a href="#" class="nav-item px-3 py-2 text-[13px] font-body font-medium tracking-wide text-ink-600 hover:text-ink-900 transition-colors">Gift Card</a>
+                </div>
+            </div>
+            <a href="#" class="absolute left-1/2 -translate-x-1/2 flex flex-col items-center group">
+                <span class="font-display text-[28px] lg:text-[32px] font-semibold tracking-[0.12em] text-ink-900 leading-none group-hover:tracking-[0.14em] transition-all duration-500">RAYYAN</span>
+                <span class="text-[8px] tracking-[0.35em] uppercase font-body font-medium text-warm-500 mt-0.5">Refine Your Lifestyle</span>
+            </a>
+            <div class="flex items-center gap-2">
+                <div class="flex items-center">
+                    <input id="searchInput" type="text" placeholder="Search..." class="search-expand bg-warm-100/50 border border-warm-200 rounded-full px-4 py-2 text-sm font-body focus:outline-none focus:border-warm-400 focus:bg-white transition-all placeholder:text-warm-400">
+                    <button id="searchToggle" class="p-2.5 hover:bg-warm-100/60 rounded-full transition-all duration-200" aria-label="Search">
+                        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </button>
+                </div>
+                <button class="p-2.5 hover:bg-warm-100/60 rounded-full transition-all duration-200 relative" aria-label="Cart">
+                    <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    <span class="absolute top-1 right-1 w-[6px] h-[6px] bg-copper rounded-full"></span>
+                </button>
+            </div>
+        </div>
+        <div class="lg:hidden border-t border-warm-200/40 overflow-x-auto no-scrollbar">
+            <div class="flex items-center gap-1 px-5 py-3 min-w-max">
+                <a href="#" class="px-4 py-1.5 bg-ink-900 text-warm-100 text-xs font-body font-medium rounded-full whitespace-nowrap">Sale</a>
+                <a href="#" class="px-4 py-1.5 bg-warm-100 text-ink-700 text-xs font-body font-medium rounded-full whitespace-nowrap">Men</a>
+                <a href="#" class="px-4 py-1.5 bg-warm-100 text-ink-700 text-xs font-body font-medium rounded-full whitespace-nowrap">Women</a>
+                <a href="#" class="px-4 py-1.5 bg-warm-100 text-ink-700 text-xs font-body font-medium rounded-full whitespace-nowrap">Kids</a>
+                <a href="#" class="px-4 py-1.5 bg-warm-100 text-ink-700 text-xs font-body font-medium rounded-full whitespace-nowrap">Footwear</a>
+                <a href="#" class="px-4 py-1.5 bg-warm-100 text-ink-700 text-xs font-body font-medium rounded-full whitespace-nowrap">Fragrance</a>
+                <a href="#" class="px-4 py-1.5 bg-warm-100 text-ink-700 text-xs font-body font-medium rounded-full whitespace-nowrap">Accessories</a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobileMenuOverlay" class="fixed inset-0 bg-ink-900/60 backdrop-blur-sm z-[60] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-[320px] h-full bg-cream z-[70] overflow-y-auto">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-10">
+                <span class="font-display text-xl font-semibold tracking-[0.1em]">RAYYAN</span>
+                <button id="closeMobileMenu" class="p-2 hover:bg-warm-100 rounded-full transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="space-y-1">
+                <a href="#" class="block py-3 text-lg font-body font-medium text-ink-800 hover:text-copper transition-colors border-b border-warm-200/50">End of Season Sale</a>
+                <a href="#" class="block py-3 text-lg font-body font-medium text-ink-800 hover:text-copper transition-colors border-b border-warm-200/50">Men</a>
+                <a href="#" class="block py-3 text-lg font-body font-medium text-ink-800 hover:text-copper transition-colors border-b border-warm-200/50">Women</a>
+                <a href="#" class="block py-3 text-lg font-body font-medium text-ink-800 hover:text-copper transition-colors border-b border-warm-200/50">Kids</a>
+                <a href="#" class="block py-3 text-lg font-body font-medium text-ink-800 hover:text-copper transition-colors border-b border-warm-200/50">Footwear</a>
+                <a href="#" class="block py-3 text-lg font-body font-medium text-ink-800 hover:text-copper transition-colors border-b border-warm-200/50">Fragrance</a>
+                <a href="#" class="block py-3 text-lg font-body font-medium text-ink-800 hover:text-copper transition-colors border-b border-warm-200/50">Accessories</a>
+                <a href="#" class="block py-3 text-lg font-body font-medium text-ink-800 hover:text-copper transition-colors border-b border-warm-200/50">Gift Card</a>
+            </div>
+            <div class="mt-10 pt-8 border-t border-warm-200">
+                <p class="text-xs font-body text-warm-500 uppercase tracking-ultrawide mb-4">Get in touch</p>
+                <a href="mailto:support@rayyan.store" class="block text-sm font-body text-ink-700 hover:text-copper transition-colors mb-2">support@rayyan.store</a>
+                <a href="#" class="block text-sm font-body text-ink-700 hover:text-copper transition-colors">Store Locations</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="relative h-[85vh] min-h-[600px] max-h-[900px] hero-bg flex items-center justify-center grain overflow-hidden">
+        <div class="absolute inset-0 bg-ink-900/35"></div>
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <div class="animate-in animate-in-1 flex items-center justify-center gap-3 mb-6">
+                <span class="deco-line bg-white/50"></span>
+                <span class="text-[11px] font-body font-medium tracking-[0.3em] uppercase text-white/80">Summer Collection 2026</span>
+                <span class="deco-line bg-white/50"></span>
+            </div>
+            <h1 class="animate-in animate-in-2 font-display text-[clamp(2.5rem,7vw,5.5rem)] font-medium text-white leading-[1.05] mb-6">Refine Your<br>Lifestyle</h1>
+            <p class="animate-in animate-in-3 font-body text-white/70 text-base lg:text-lg max-w-lg mx-auto mb-10 leading-relaxed font-light">Discover curated essentials that elevate everyday moments into extraordinary experiences. Crafted with intention, designed for you.</p>
+            <div class="animate-in animate-in-4">
+                <a href="#new-arrivals" class="btn-magnetic inline-flex items-center gap-3 bg-white text-ink-900 px-10 py-4 text-[13px] font-body font-semibold tracking-[0.15em] uppercase rounded-full hover:bg-warm-50 transition-colors">
+                    Shop Collection
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+            <span class="text-[10px] font-body tracking-[0.2em] uppercase text-white/50">Scroll</span>
+            <div class="w-px h-8 bg-white/30 relative overflow-hidden"><div class="w-full h-3 bg-white/80 absolute top-0 animate-bounce"></div></div>
+        </div>
+    </section>
+
+    <section class="py-20 lg:py-28 bg-cream">
+        <div class="max-w-[1400px] mx-auto px-5 lg:px-10">
+            <div class="text-center mb-16">
+                <span class="text-[11px] font-body font-semibold tracking-[0.25em] uppercase text-copper mb-3 block">Explore</span>
+                <h2 class="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-medium text-ink-900 leading-tight">Shop by Category</h2>
+            </div>
+            <div class="stagger-children grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 lg:gap-4">
+                <a href="#" class="category-card group relative aspect-[3/4] rounded-2xl overflow-hidden img-reveal">
+                    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=600&auto=format&fit=crop" alt="Men" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-ink-900/25 group-hover:bg-ink-900/35 transition-all duration-500"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 lg:p-5"><span class="category-title block text-white font-body font-semibold text-sm lg:text-base">Men</span></div>
+                </a>
+                <a href="#" class="category-card group relative aspect-[3/4] rounded-2xl overflow-hidden img-reveal">
+                    <img src="https://images.unsplash.com/photo-1616046229478-9901c5536a45?q=80&w=600&auto=format&fit=crop" alt="Women" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-ink-900/25 group-hover:bg-ink-900/35 transition-all duration-500"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 lg:p-5"><span class="category-title block text-white font-body font-semibold text-sm lg:text-base">Women</span></div>
+                </a>
+                <a href="#" class="category-card group relative aspect-[3/4] rounded-2xl overflow-hidden img-reveal">
+                    <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?q=80&w=600&auto=format&fit=crop" alt="Kids" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-ink-900/25 group-hover:bg-ink-900/35 transition-all duration-500"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 lg:p-5"><span class="category-title block text-white font-body font-semibold text-sm lg:text-base">Kids</span></div>
+                </a>
+                <a href="#" class="category-card group relative aspect-[3/4] rounded-2xl overflow-hidden img-reveal">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41fb2a6d5db?q=80&w=600&auto=format&fit=crop" alt="Footwear" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-ink-900/25 group-hover:bg-ink-900/35 transition-all duration-500"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 lg:p-5"><span class="category-title block text-white font-body font-semibold text-sm lg:text-base">Footwear</span></div>
+                </a>
+                <a href="#" class="category-card group relative aspect-[3/4] rounded-2xl overflow-hidden img-reveal">
+                    <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=600&auto=format&fit=crop" alt="Fragrance" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-ink-900/25 group-hover:bg-ink-900/35 transition-all duration-500"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 lg:p-5"><span class="category-title block text-white font-body font-semibold text-sm lg:text-base">Fragrance</span></div>
+                </a>
+                <a href="#" class="category-card group relative aspect-[3/4] rounded-2xl overflow-hidden img-reveal">
+                    <img src="https://images.unsplash.com/photo-1600185365926-3a2ce3bdb9eb?q=80&w=600&auto=format&fit=crop" alt="Accessories" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-ink-900/25 group-hover:bg-ink-900/35 transition-all duration-500"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 lg:p-5"><span class="category-title block text-white font-body font-semibold text-sm lg:text-base">Accessories</span></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="new-arrivals" class="py-20 lg:py-28 bg-cream">
+        <div class="max-w-[1400px] mx-auto px-5 lg:px-10">
+            <div class="flex items-end justify-between mb-12">
+                <div>
+                    <span class="text-[11px] font-body font-semibold tracking-[0.25em] uppercase text-copper mb-3 block">Just In</span>
+                    <h2 class="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-medium text-ink-900 leading-tight">New Arrivals</h2>
+                </div>
+            </div>
+            <div class="stagger-children grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
+                <div class="product-card group">
+                    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-warm-100 mb-4">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=600&auto=format&fit=crop" alt="Premium Linen Shirt" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="quick-view-overlay absolute inset-0 bg-ink-900/20 flex items-end justify-center pb-5"><button class="bg-white/95 backdrop-blur-sm text-ink-900 px-5 py-2.5 rounded-full text-[11px] font-body font-semibold tracking-[0.1em] uppercase hover:bg-white transition-all translate-y-4 group-hover:translate-y-0 duration-300 shadow-lg">Quick View</button></div>
+                        <span class="absolute top-3 left-3 bg-ink-900 text-white text-[10px] font-body font-semibold tracking-[0.15em] uppercase px-3 py-1.5 rounded-full">New</span>
+                    </div>
+                    <h3 class="font-body text-[13px] font-medium text-ink-800 leading-snug group-hover:text-copper transition-colors">Premium Linen Shirt</h3>
+                    <div class="flex items-center gap-2 mt-1"><span class="font-body text-[13px] font-semibold text-ink-900">$24.90</span><span class="font-body text-[11px] text-warm-500 line-through">$32.00</span></div>
+                </div>
+                <div class="product-card group">
+                    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-warm-100 mb-4">
+                        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=600&auto=format&fit=crop" alt="Cotton Kurta Set" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="quick-view-overlay absolute inset-0 bg-ink-900/20 flex items-end justify-center pb-5"><button class="bg-white/95 backdrop-blur-sm text-ink-900 px-5 py-2.5 rounded-full text-[11px] font-body font-semibold tracking-[0.1em] uppercase hover:bg-white transition-all translate-y-4 group-hover:translate-y-0 duration-300 shadow-lg">Quick View</button></div>
+                    </div>
+                    <h3 class="font-body text-[13px] font-medium text-ink-800 leading-snug group-hover:text-copper transition-colors">Cotton Kurta Set</h3>
+                    <span class="font-body text-[13px] font-semibold text-ink-900">$48.90</span>
+                </div>
+                <div class="product-card group">
+                    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-warm-100 mb-4">
+                        <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a444?q=80&w=600&auto=format&fit=crop" alt="Classic Polo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="quick-view-overlay absolute inset-0 bg-ink-900/20 flex items-end justify-center pb-5"><button class="bg-white/95 backdrop-blur-sm text-ink-900 px-5 py-2.5 rounded-full text-[11px] font-body font-semibold tracking-[0.1em] uppercase hover:bg-white transition-all translate-y-4 group-hover:translate-y-0 duration-300 shadow-lg">Quick View</button></div>
+                        <span class="absolute top-3 left-3 bg-copper text-white text-[10px] font-body font-semibold tracking-[0.15em] uppercase px-3 py-1.5 rounded-full">Sale</span>
+                    </div>
+                    <h3 class="font-body text-[13px] font-medium text-ink-800 leading-snug group-hover:text-copper transition-colors">Classic Polo</h3>
+                    <div class="flex items-center gap-2 mt-1"><span class="font-body text-[13px] font-semibold text-ink-900">$18.90</span><span class="font-body text-[11px] text-warm-500 line-through">$25.00</span></div>
+                </div>
+                <div class="product-card group">
+                    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-warm-100 mb-4">
+                        <img src="https://images.unsplash.com/photo-1625910513413-5fc7e2d42cf7?q=80&w=600&auto=format&fit=crop" alt="Tailored Blazer" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="quick-view-overlay absolute inset-0 bg-ink-900/20 flex items-end justify-center pb-5"><button class="bg-white/95 backdrop-blur-sm text-ink-900 px-5 py-2.5 rounded-full text-[11px] font-body font-semibold tracking-[0.1em] uppercase hover:bg-white transition-all translate-y-4 group-hover:translate-y-0 duration-300 shadow-lg">Quick View</button></div>
+                    </div>
+                    <h3 class="font-body text-[13px] font-medium text-ink-800 leading-snug group-hover:text-copper transition-colors">Tailored Blazer</h3>
+                    <span class="font-body text-[13px] font-semibold text-ink-900">$74.90</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 lg:py-24 relative overflow-hidden grain">
+        <div class="absolute inset-0"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2000&auto=format&fit=crop" alt="Background" class="w-full h-full object-cover"><div class="absolute inset-0 bg-ink-900/70"></div></div>
+        <div class="relative z-10 max-w-[1400px] mx-auto px-5 lg:px-10 text-center">
+            <span class="text-[11px] font-body font-medium tracking-[0.3em] uppercase text-copper-light mb-4 block">Limited Time Offer</span>
+            <h2 class="font-display text-[clamp(2.5rem,6vw,5rem)] font-medium text-white leading-[1.05] mb-5">End of Season Sale</h2>
+            <p class="font-body text-white/60 text-base lg:text-lg max-w-lg mx-auto mb-10 leading-relaxed">Up to 50% off on selected styles. The finest pieces at extraordinary prices.</p>
+            <a href="#" class="btn-magnetic inline-flex items-center gap-3 bg-white text-ink-900 px-10 py-4 text-[13px] font-body font-semibold tracking-[0.15em] uppercase rounded-full hover:bg-warm-50 transition-colors">Shop the Sale</a>
+        </div>
+    </section>
+
+    <div class="bg-ink-900 py-5 overflow-hidden">
+        <div class="flex whitespace-nowrap marquee-track">
+            <div class="flex items-center gap-12 px-6">
+                <span class="text-white/40 text-[11px] font-body font-medium tracking-[0.2em] uppercase">Free Shipping on Orders Over $30</span>
+                <span class="text-copper-light/60 text-[11px]">&#9670;</span>
+                <span class="text-white/40 text-[11px] font-body font-medium tracking-[0.2em] uppercase">Easy Returns Within 30 Days</span>
+                <span class="text-copper-light/60 text-[11px]">&#9670;</span>
+                <span class="text-white/40 text-[11px] font-body font-medium tracking-[0.2em] uppercase">Authentic Products Guaranteed</span>
+                <span class="text-copper-light/60 text-[11px]">&#9670;</span>
+            </div>
+            <div class="flex items-center gap-12 px-6">
+                <span class="text-white/40 text-[11px] font-body font-medium tracking-[0.2em] uppercase">Free Shipping on Orders Over $30</span>
+                <span class="text-copper-light/60 text-[11px]">&#9670;</span>
+                <span class="text-white/40 text-[11px] font-body font-medium tracking-[0.2em] uppercase">Easy Returns Within 30 Days</span>
+                <span class="text-copper-light/60 text-[11px]">&#9670;</span>
+                <span class="text-white/40 text-[11px] font-body font-medium tracking-[0.2em] uppercase">Authentic Products Guaranteed</span>
+                <span class="text-copper-light/60 text-[11px]">&#9670;</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-ink-900 text-warm-300 pt-20 pb-10">
+        <div class="max-w-[1400px] mx-auto px-5 lg:px-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-10 lg:gap-8 mb-16">
+                <div class="col-span-2 md:col-span-4 lg:col-span-1 space-y-5">
+                    <span class="font-display text-[22px] font-semibold tracking-[0.12em] text-white leading-none block">RAYYAN</span>
+                    <p class="font-body text-[13px] text-warm-500 leading-[1.8] max-w-xs">Elevating everyday moments through thoughtfully designed fashion, footwear, and lifestyle essentials.</p>
+                </div>
+                <div class="space-y-5">
+                    <h4 class="text-[11px] font-body font-semibold tracking-[0.2em] uppercase text-white/80">Shop</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="font-body text-[13px] text-warm-500 hover:text-white transition-colors link-slide">New Arrivals</a></li>
+                        <li><a href="#" class="font-body text-[13px] text-warm-500 hover:text-white transition-colors link-slide">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-5">
+                    <h4 class="text-[11px] font-body font-semibold tracking-[0.2em] uppercase text-white/80">Help</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="font-body text-[13px] text-warm-500 hover:text-white transition-colors link-slide">Contact Us</a></li>
+                        <li><a href="#" class="font-body text-[13px] text-warm-500 hover:text-white transition-colors link-slide">Shipping Info</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-2 md:col-span-4 lg:col-span-1 space-y-5">
+                    <h4 class="text-[11px] font-body font-semibold tracking-[0.2em] uppercase text-white/80">Stay in the Loop</h4>
+                    <form class="flex gap-2" onsubmit="event.preventDefault();">
+                        <input type="email" placeholder="Your email" class="newsletter-input flex-1 bg-warm-800/30 border border-warm-700/30 rounded-lg px-4 py-2.5 text-[13px] font-body text-white placeholder:text-warm-600 transition-all">
+                        <button type="submit" class="bg-white text-ink-900 px-5 py-2.5 rounded-lg text-[12px] font-body font-semibold tracking-[0.08em] uppercase hover:bg-warm-100 transition-colors whitespace-nowrap">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-warm-800/50 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] font-body text-warm-600">
+                    <a href="#" class="hover:text-white transition-colors link-slide">Privacy Policy</a>
+                    <span class="text-warm-800">/</span>
+                    <a href="#" class="hover:text-white transition-colors link-slide">Terms of Service</a>
+                </div>
+                <p class="text-[11px] font-body text-warm-700">© RAYYAN. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const searchToggle = document.getElementById('searchToggle');
+        const searchInput = document.getElementById('searchInput');
+        searchToggle.addEventListener('click', () => {
+            searchInput.classList.toggle('active');
+            if (searchInput.classList.contains('active')) searchInput.focus();
+        });
+        document.addEventListener('click', (e) => {
+            if (!searchToggle.contains(e.target) && !searchInput.contains(e.target)) searchInput.classList.remove('active');
+        });
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        function openMobileMenu() { mobileMenu.classList.add('open'); mobileMenuOverlay.classList.remove('opacity-0','pointer-events-none'); document.body.style.overflow = 'hidden'; }
+        function closeMobileMenuFn() { mobileMenu.classList.remove('open'); mobileMenuOverlay.classList.add('opacity-0','pointer-events-none'); document.body.style.overflow = ''; }
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMobileMenu.addEventListener('click', closeMobileMenuFn);
+        mobileMenuOverlay.addEventListener('click', closeMobileMenuFn);
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.stagger-children').forEach(el => observer.observe(el));
+
+        document.querySelectorAll('.quick-view-overlay button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault(); e.stopPropagation();
+                const originalText = btn.textContent;
+                btn.textContent = 'Added!';
+                setTimeout(() => { btn.textContent = originalText; }, 1200);
+            });
+        });
+    </script>
+</body>
+</html>
